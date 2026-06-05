@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>POS Lite — POC</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="login">
+    <h1>POS Lite</h1>
+    <p style="color:var(--muted);margin-bottom:1rem">Inventory &amp; sales POC</p>
+    <form id="login-form">
+      <input id="email" value="admin@pos.local" />
+      <input id="pass" type="password" value="admin123" />
+      <button type="submit">Login</button>
+      <p id="err" style="color:var(--danger)"></p>
+    </form>
+    <p style="font-size:0.8rem;color:var(--muted);margin-top:1rem">
+      Admin: admin@pos.local / admin123 · Cashier: cashier@pos.local / cashier123<br>
+      <a href="/docs/manual" style="color:#6ee7b7">User manual</a> ·
+      <a href="/docs/developer-guide" style="color:#6ee7b7">Developer guide</a>
+    </p>
+  </div>
+  <div id="app" class="hidden layout">
+    <aside class="sidebar">
+      <h2 style="color:var(--accent);margin-bottom:1rem">POS Lite</h2>
+      <a data-v="dash" id="nav-dash" class="active">Dashboard</a>
+      <a data-v="pos">POS Checkout</a>
+      <a data-v="sales">Sales history</a>
+      <a href="/docs/manual">User manual</a>
+      <a href="/docs/developer-guide">Developer guide</a>
+      <button id="logout" style="margin-top:2rem">Logout</button>
+    </aside>
+    <main class="main">
+      <p id="user-lbl" style="text-align:right;color:var(--muted)"></p>
+      <section id="v-dash" class="view">
+        <h2>Dashboard</h2>
+        <div class="stats">
+          <div class="stat"><small>Sales today</small><div id="s1">$0</div></div>
+          <div class="stat"><small>Transactions</small><div id="s2">0</div></div>
+          <div class="stat"><small>Low stock</small><div id="s3">0</div></div>
+          <div class="stat"><small>Products</small><div id="s4">0</div></div>
+        </div>
+        <h3>Low stock</h3>
+        <table><thead><tr><th>Product</th><th>Stock</th><th>Threshold</th></tr></thead><tbody id="low-table"></tbody></table>
+      </section>
+      <section id="v-pos" class="view hidden">
+        <h2>POS Checkout</h2>
+        <div class="pos">
+          <div id="pos-grid" class="product-grid"></div>
+          <div class="cart">
+            <h3>Cart</h3>
+            <div id="cart-lines"></div>
+            <p><strong>Total: <span id="cart-total">$0</span></strong></p>
+            <button id="checkout">Complete sale</button>
+          </div>
+        </div>
+      </section>
+      <section id="v-sales" class="view hidden">
+        <h2>Sales history</h2>
+        <table><thead><tr><th>Date</th><th>Total</th></tr></thead><tbody id="sales-tbl"></tbody></table>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

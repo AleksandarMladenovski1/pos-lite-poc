@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS Lite — Future Plan</title>
+  <style>
+    :root { --bg:#0f1419; --surface:#1a2332; --surface2:#243044; --text:#e7ecf3; --muted:#8b9cb3;
+      --accent:#10b981; --done:#22c55e; --todo:#f59e0b; --border:#2d3a4f; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text);
+      line-height:1.6; padding:2rem 1.5rem 4rem; max-width:900px; margin:0 auto; }
+    h1 { font-size:1.6rem; } .subtitle { color:var(--muted); margin:0.5rem 0 1rem; }
+    h2 { font-size:1.1rem; margin:2rem 0 0.75rem; color:#fff; border-left:4px solid var(--accent); padding-left:0.6rem; }
+    h3 { font-size:0.9rem; color:var(--muted); margin:1rem 0 0.5rem; text-transform:uppercase; letter-spacing:0.04em; }
+    p,li { font-size:0.92rem; } ul { margin:0.5rem 0 1rem 1.25rem; } li { margin-bottom:0.35rem; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; margin:0.75rem 0; }
+    .card.done { border-color:rgba(34,197,94,0.35); background:rgba(34,197,94,0.06); }
+    .card.future { border-color:rgba(245,158,11,0.35); background:rgba(245,158,11,0.06); }
+    table { width:100%; border-collapse:collapse; font-size:0.85rem; margin:0.75rem 0; }
+    th,td { border:1px solid var(--border); padding:0.5rem 0.65rem; text-align:left; }
+    th { background:var(--surface2); color:var(--muted); }
+    code { font-family:Consolas,monospace; font-size:0.85em; background:var(--surface2); padding:0.1rem 0.35rem; border-radius:4px; }
+    .badge { display:inline-block; font-size:0.72rem; padding:0.2rem 0.55rem; border-radius:999px; margin-right:0.35rem; }
+    .badge.done { background:rgba(34,197,94,0.2); color:#86efac; }
+    .badge.todo { background:rgba(245,158,11,0.2); color:#fcd34d; }
+    a { color:#6ee7b7; } footer { margin-top:2rem; color:var(--muted); font-size:0.85rem; border-top:1px solid var(--border); padding-top:1rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>POS Lite — Future Plan</h1>
+  <p class="subtitle">POC is live in <code>p2/</code> (Flask + SQLite + static UI). This document lists what exists today and what remains for a full production implementation.</p>
+  <p><span class="badge done">POC shipped</span> <span class="badge todo">Full plan — not started</span></p>
+</header>
+
+<section class="card done">
+  <h2 style="margin-top:0;border-color:var(--done)">What the POC includes today</h2>
+  <p><strong>Run:</strong> <code>python run.py</code> → <a href="http://localhost:5002">http://localhost:5002</a> · Manual: <a href="/docs/manual">/docs/manual</a></p>
+  <h3>Stack</h3>
+  <ul>
+    <li>Python 3.10+, Flask, Flask-JWT-Extended, SQLite</li>
+    <li>Single-page UI in <code>static/</code></li>
+    <li>Seed categories, products, users; pytest checkout test</li>
+  </ul>
+  <h3>Features implemented</h3>
+  <ul>
+    <li><strong>Auth:</strong> JWT login; roles Admin, Cashier</li>
+    <li><strong>RBAC:</strong> Admin-only product create; both roles can checkout and view sales</li>
+    <li><strong>Products:</strong> List active products with low-stock flag; search query <code>?q=</code>; create via API (Admin)</li>
+    <li><strong>Categories:</strong> Read-only API</li>
+    <li><strong>POS checkout:</strong> Cart UI; transactional sale with stock deduction</li>
+    <li><strong>Sales history:</strong> Last 30 transactions (date + total)</li>
+    <li><strong>Dashboard (Admin):</strong> Sales today, transaction count, low-stock count, product count; low-stock table</li>
+    <li><strong>Cashier UX:</strong> Lands on POS; dashboard hidden</li>
+  </ul>
+  <h3>Demo accounts</h3>
+  <table>
+    <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+    <tr><td>Admin</td><td>admin@pos.local</td><td>admin123</td></tr>
+    <tr><td>Cashier</td><td>cashier@pos.local</td><td>cashier123</td></tr>
+  </table>
+</section>
+
+<section class="card future">
+  <h2 style="margin-top:0;border-color:var(--todo)">Full implementation — still to do</h2>
+  <p>Original vision: <strong>React + Tailwind</strong>, <strong>Node.js + Express</strong>, <strong>PostgreSQL + Prisma</strong>, Chart.js analytics, PDF exports.</p>
+
+  <h3>1. Platform &amp; architecture</h3>
+  <ul>
+    <li><code>client/</code> + <code>server/</code> split; Vite + React Router</li>
+    <li>PostgreSQL + Prisma schema (categories, products, sales, sale_items, users)</li>
+    <li>Docker Compose for Postgres</li>
+  </ul>
+
+  <h3>2. Categories &amp; products (admin UI)</h3>
+  <ul>
+    <li>Category CRUD UI</li>
+    <li>Product CRUD forms (edit, soft-delete / <code>is_active</code>, SKU, thresholds)</li>
+    <li>Restock endpoint and stock adjustment UI</li>
+    <li>Server-side pagination, filters (category, low stock), debounced search</li>
+    <li>Product table with badges and barcode/SKU lookup for POS</li>
+  </ul>
+
+  <h3>3. POS &amp; sales</h3>
+  <ul>
+    <li>Sale detail view with line items</li>
+    <li>Receipt printing / PDF per sale</li>
+    <li>Refunds or void flow (if in scope)</li>
+    <li>Cashier “own sales only” option (configurable RBAC)</li>
+  </ul>
+
+  <h3>4. Dashboard &amp; analytics</h3>
+  <ul>
+    <li>Chart.js: revenue over time, best sellers, category mix</li>
+    <li>Date range filters on dashboard API</li>
+    <li>Low-stock banner and configurable thresholds per product</li>
+    <li>Daily summary PDF report (pdfkit)</li>
+  </ul>
+
+  <h3>5. Auth &amp; polish</h3>
+  <ul>
+    <li>Role-based home redirect (Admin → dashboard, Cashier → POS) in React</li>
+    <li>Loading/empty states, toasts, responsive POS layout</li>
+    <li>Expanded tests and CI</li>
+  </ul>
+</section>
+
+<footer>
+  <p><a href="http://localhost:5002">← Back to app</a> · <a href="/docs/manual">User manual</a> · <a href="/docs/developer-guide">Developer guide</a> · <code>p2/future-plan.html</code></p>
+</footer>
+</body>
+</html>

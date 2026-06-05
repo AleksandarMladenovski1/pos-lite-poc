@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><title>POS Lite — User Manual</title>
+<style>body{font-family:"Segoe UI",sans-serif;max-width:800px;margin:2rem auto;padding:0 1.5rem;line-height:1.6}
+h1{color:#10b981}h2{border-bottom:1px solid #e2e8f0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:0.5rem}
+pre{background:#f1f5f9;padding:1rem}</style></head>
+<body>
+<h1>POS Lite — User Manual</h1>
+<p>Point-of-sale and inventory POC for small retail.</p>
+<h2>Demo accounts</h2>
+<table><tr><th>Role</th><th>Email</th><th>Password</th></tr>
+<tr><td>Admin</td><td>admin@pos.local</td><td>admin123</td></tr>
+<tr><td>Cashier</td><td>cashier@pos.local</td><td>cashier123</td></tr></table>
+<h2>Features</h2>
+<ul>
+<li><strong>Dashboard (Admin)</strong> — Today's sales, transaction count, low-stock list.</li>
+<li><strong>POS Checkout</strong> — Click products to add to cart; Complete sale deducts stock atomically.</li>
+<li><strong>Sales history</strong> — Recent transactions.</li>
+</ul>
+<h2>Install &amp; test</h2>
+<pre>cd p2
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python run.py</pre>
+<p>Open http://localhost:5002 — Run tests: <code>pytest tests/ -v</code></p>
+<p><a href="/">← Back to app</a></p>
+</body></html>
